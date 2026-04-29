@@ -1,0 +1,163 @@
+:root {
+  --color-principal: #000000; /* 60% Negro (Fondo principal, textos) */
+  --color-secundario: #ffffff; /* 30% Blanco (Fondos de secciones, textos sobre oscuro) */
+  --color-acento: #0052a5; /* 10% Azul (Botones, enlaces hover, detalles) */
+}
+
+.fondo-constelacion {
+  background-image: url("../img/endless-constellation.svg");
+  background-size: 100px;
+  min-height: 100vh;
+  position: relative;
+  background-repeat: repeat;
+  background-attachment: fixed;
+  background-color: #212529;
+  color: white;
+  text-shadow: 2px 2px 2px rgba($color: #000000, $alpha: 1);
+  padding-top: 100px;
+}
+
+/* Definimos un pulso de luz, no de movimiento */
+@keyframes pulso-atmosferico {
+  0% {
+    border-color: rgba(13, 110, 253, 0.2);
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.1);
+  }
+  50% {
+    border-color: rgba(13, 110, 253, 0.5); /* Se ilumina el borde */
+    box-shadow: 0 0 40px rgba(13, 110, 253, 0.2); /* El resplandor crece */
+  }
+  100% {
+    border-color: rgba(13, 110, 253, 0.2);
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.1);
+  }
+}
+
+.section-flottante {
+  /* Mantenemos el fondo oscuro */
+  background-color: #16191c !important;
+  /* Un borde inicial sutil */
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: transform 0.4s ease;
+
+  /* Aplicamos el pulso de luz */
+  animation: pulso-atmosferico 4s ease-in-out infinite;
+}
+
+/* Solo movemos un poquito cuando el usuario pasa el mouse, 
+   para dar feedback de que es interactivo */
+.section-flottante:hover {
+  transform: scale(1.01); /* Un crecimiento casi imperceptible */
+}
+
+// /* 1. Definimos la animación de levitación */
+// @keyframes levitar {
+//   0% {
+//     transform: translateY(0px);
+//     /* El resplandor es más fuerte cuando está "más cerca" */
+//     box-shadow:
+//       0 10px 30px rgba(13, 110, 253, 0.15),
+//       0 0 15px rgba(255, 255, 255, 0.05);
+//   }
+//   50% {
+//     transform: translateY(-15px); /* Sube 15 píxeles */
+//     /* El resplandor se expande al alejarse del fondo */
+//     box-shadow:
+//       0 25px 50px rgba(13, 110, 253, 0.25),
+//       0 0 20px rgba(255, 255, 255, 0.08);
+//   }
+//   100% {
+//     transform: translateY(0px);
+//     box-shadow:
+//       0 10px 30px rgba(13, 110, 253, 0.15),
+//       0 0 15px rgba(255, 255, 255, 0.05);
+//   }
+// }
+
+// /* 2. Clase para aplicar a la tarjeta de la sección */
+// .section-flottante {
+//   background-color: #1a1d20 !important; /* Un gris casi negro para que destaque del negro puro */
+//   border: 1px solid rgba(255, 255, 255, 0.1) !important; /* Borde muy fino para definir la silueta */
+
+//   /* Aplicamos la animación */
+//   animation: levitar 6s ease-in-out infinite;
+
+//   /* Suavizado para que no se vea "pixelado" al moverse */
+//   will-change: transform;
+// }
+
+.mi-header-oscuro {
+  background-color: var(--color-principal);
+  color: var(--color-secundario);
+}
+
+.mi-header-oscuro .nav-link {
+  color: var(--color-secundario);
+}
+
+.mi-header-oscuro .nav-link:hover {
+  color: var(--color-acento); /* El texto se vuelve azul al pasar el mouse */
+}
+/* Definimos el efecto para nuestro botón personalizado */
+.btn-glow {
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  /* Un sombreado sutil inicial */
+  box-shadow: 0 0 10px rgba(13, 110, 253, 0.2);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 25px rgba(13, 110, 253, 0.6),
+      0 0 50px rgba(13, 110, 253, 0.3);
+    background-color: #0b5ed7;
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+.navbar {
+  transition: all 0.4s ease-in-out; // Transición suave para el cambio de color
+  padding: 1.5rem 0; // Un poco más espacioso al inicio
+  background-color: transparent; // Transparente por defecto
+
+  // Clase que añadiremos con JavaScript al hacer scroll
+  &.navbar-scrolled {
+    background-color: rgba(
+      10,
+      10,
+      10,
+      0.9
+    ); // Tu color principal con un poco de transparencia
+    backdrop-filter: blur(10px); // Efecto esmerilado (Blur) muy moderno
+    padding: 0.8rem 0; // El header se "encoge" un poco al bajar, se ve muy pro
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// Estilos de los links
+.nav-link {
+  color: var(--color-secundario) !important;
+  position: relative;
+
+  &::after {
+    // Detalle extra: línea animada bajo el link
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-acento);
+    transition: width 0.3s ease;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}

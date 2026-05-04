@@ -34,8 +34,7 @@
 }
 
 .section-flottante {
-  /* Mantenemos el fondo oscuro */
-  background-color: #16191c !important;
+  // background-color: #16191c !important;
   /* Un borde inicial sutil */
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
   transition: transform 0.4s ease;
@@ -48,55 +47,6 @@
    para dar feedback de que es interactivo */
 .section-flottante:hover {
   transform: scale(1.01); /* Un crecimiento casi imperceptible */
-}
-
-// /* 1. Definimos la animación de levitación */
-// @keyframes levitar {
-//   0% {
-//     transform: translateY(0px);
-//     /* El resplandor es más fuerte cuando está "más cerca" */
-//     box-shadow:
-//       0 10px 30px rgba(13, 110, 253, 0.15),
-//       0 0 15px rgba(255, 255, 255, 0.05);
-//   }
-//   50% {
-//     transform: translateY(-15px); /* Sube 15 píxeles */
-//     /* El resplandor se expande al alejarse del fondo */
-//     box-shadow:
-//       0 25px 50px rgba(13, 110, 253, 0.25),
-//       0 0 20px rgba(255, 255, 255, 0.08);
-//   }
-//   100% {
-//     transform: translateY(0px);
-//     box-shadow:
-//       0 10px 30px rgba(13, 110, 253, 0.15),
-//       0 0 15px rgba(255, 255, 255, 0.05);
-//   }
-// }
-
-// /* 2. Clase para aplicar a la tarjeta de la sección */
-// .section-flottante {
-//   background-color: #1a1d20 !important; /* Un gris casi negro para que destaque del negro puro */
-//   border: 1px solid rgba(255, 255, 255, 0.1) !important; /* Borde muy fino para definir la silueta */
-
-//   /* Aplicamos la animación */
-//   animation: levitar 6s ease-in-out infinite;
-
-//   /* Suavizado para que no se vea "pixelado" al moverse */
-//   will-change: transform;
-// }
-
-.mi-header-oscuro {
-  background-color: var(--color-principal);
-  color: var(--color-secundario);
-}
-
-.mi-header-oscuro .nav-link {
-  color: var(--color-secundario);
-}
-
-.mi-header-oscuro .nav-link:hover {
-  color: var(--color-acento); /* El texto se vuelve azul al pasar el mouse */
 }
 /* Definimos el efecto para nuestro botón personalizado */
 .btn-glow {
@@ -121,23 +71,52 @@
     transform: translateY(-1px);
   }
 }
+header {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+/* --- NAVBAR: ESTADO INICIAL (ARRIBA DEL TODO) --- */
 .navbar {
-  transition: all 0.4s ease-in-out; // Transición suave para el cambio de color
-  padding: 1.5rem 0; // Un poco más espacioso al inicio
-  background-color: transparent; // Transparente por defecto
+  transition: all 0.4s ease-in-out;
+  padding: 1.5rem 0;
 
-  // Clase que añadiremos con JavaScript al hacer scroll
-  &.navbar-scrolled {
-    background-color: rgba(
-      10,
-      10,
-      10,
-      0.9
-    ); // Tu color principal con un poco de transparencia
-    backdrop-filter: blur(10px); // Efecto esmerilado (Blur) muy moderno
-    padding: 0.8rem 0; // El header se "encoge" un poco al bajar, se ve muy pro
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-  }
+  /* NEGRO SÓLIDO AL INICIO */
+  background-color: #000000 !important;
+
+  /* ELIMINAR CUALQUIER ESPACIO ARRIBA */
+  top: 0 !important;
+  position: fixed;
+  width: 100%;
+  z-index: 1030;
+}
+
+/* --- NAVBAR: ESTADO AL HACER SCROLL (TRANSPARENTE/BORROSO) --- */
+.navbar.navbar-scrolled {
+  /* Fondo muy oscuro pero con transparencia */
+  background-color: rgba(0, 0, 0, 0.4) !important;
+
+  /* El efecto de desenfoque (Glassmorphism) */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* Soporte para Safari */
+
+  /* Se encoge un poco para dar sensación de dinamismo */
+  padding: 0.8rem 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Ajuste extra: Asegúrate de que el fondo de constelación empiece desde arriba */
+.fondo-constelacion {
+  background-image: url("../img/endless-constellation.svg");
+  background-size: 100px;
+  min-height: 100vh;
+  position: relative;
+  background-repeat: repeat;
+  background-attachment: fixed;
+  background-color: #212529;
+  color: white;
+
+  /* Ajusta este valor según cuánto mida tu header negro */
+  padding-top: 120px;
 }
 
 // Estilos de los links
@@ -159,5 +138,120 @@
 
   &:hover::after {
     width: 100%;
+  }
+}
+/* --- ESTILOS PARA EL MENÚ (NAV CAPSULE) --- */
+@media (min-width: 768px) {
+  .nav-capsule {
+    /* 1. La Cápsula de fondo sutil */
+    background: rgba(255, 255, 255, 0.03); // Un fondo blanco al 3% de opacidad
+    border: 1px solid rgba(255, 255, 255, 0.05); // Borde casi invisible
+    border-radius: 50px; // Forma de píldora
+    padding: 0.3rem 1.5rem; // Espacio interior
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); // Sombra muy suave
+
+    /* 2. Las Barreras Discretas (Líneas verticales) */
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      /* Pseudo-elemento para crear la línea entre elementos */
+      &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: -0.75rem; /* Posicionada en el medio del gap */
+        height: 40%; /* No ocupa todo el alto, es muy sutil */
+        width: 1px;
+        background-color: rgba(
+          255,
+          255,
+          255,
+          0.15
+        ); /* Línea al 15% de opacidad */
+      }
+    }
+
+    /* 3. Ajuste de los enlaces dentro de la cápsula */
+    .nav-link {
+      padding: 0.5rem 0.5rem !important; // Reducimos el padding nativo para que encaje mejor
+      font-size: 0.95rem; // Un toque más pequeño suele verse más elegante
+      letter-spacing: 0.5px;
+    }
+  }
+}
+/* --- ANIMACIÓN DE LEVITACIÓN REFINADA --- */
+@keyframes levitar-suave {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.card-portfolio {
+  background-color: #1a1d20 !important; /* Gris casi negro */
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: levitar-suave 5s ease-in-out infinite;
+
+  /* Evita que la animación se vea borrosa */
+  backface-visibility: hidden;
+
+  &:hover {
+    animation-play-state: paused; /* Se detiene al interactuar */
+    transform: scale(1.03) translateY(-5px) !important;
+    border-color: var(--color-acento) !important;
+    box-shadow: 0 10px 30px rgba(0, 82, 165, 0.3) !important;
+
+    .card-img-top {
+      transform: scale(1.1);
+    }
+  }
+
+  .card-img-container {
+    height: 180px;
+    img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+  }
+
+  .bg-card-dark {
+    background-color: #1a1d20;
+  }
+
+  /* Badge de categoría */
+  .badge-tech-stack {
+    background: rgba(0, 82, 165, 0.8);
+    backdrop-filter: blur(5px);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Estilo para los iconos de tecnología */
+  .tech-icons i {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 1;
+      color: var(--color-secundario) !important;
+    }
+  }
+}
+
+/* Ajuste para que el Offcanvas no sea blanco */
+.offcanvas {
+  background-color: #000000 !important;
+  @media (min-width: 768px) {
+    width: 50% !important;
   }
 }

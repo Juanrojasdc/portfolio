@@ -20,7 +20,7 @@
   </head>
   <body>
     <!-- HEADER -->
-    <header class="mi-header-oscuro py-4">
+    <header>
       <nav class="navbar navbar-expand-md fixed-top navbar-dark">
         <div class="container">
           <a
@@ -52,7 +52,7 @@
             class="collapse navbar-collapse justify-content-end"
             id="navbarNav"
           >
-            <ul class="navbar-nav">
+            <ul class="navbar-nav align-items-center gap-md-3 nav-capsule">
               <li class="nav-item">
                 <a href="#" class="nav-link fw-bold">Qui suis je ?</a>
               </li>
@@ -76,7 +76,7 @@
     <!-- MAIN  -->
 
     <main class="fondo-constelacion">
-      <section id="Moi" class="my-4">
+      <section id="Moi" class="py-5">
         <div class="container">
           <div
             class="bg-dark section-flottante rounded-4 p-4 p-md-5 border border-secondary border-opacity-25"
@@ -88,7 +88,7 @@
                 <h1 class="fw-bold text-uppercase">
                   T'as besoin d'un développeur?
                 </h1>
-                <h2 class="fw-light">
+                <h2 class="fw-light text-secondary">
                   25 ans, développeur junior et passionné par le design épuré.
                   Mon parcours m'a appris que chaque détail compte. Prêt à
                   découvrir mon univers ?
@@ -127,7 +127,7 @@
             class="bg-dark section-flottante rounded-4 p-4 p-md-5 border border-secondary border-opacity-25"
           >
             <h2 class="fw-bold text-white mb-2">Mon expertise</h2>
-            <p class="text-secondary mb-4">
+            <p class="fw-light text-secondary mb-5">
               Les technologies que j'utilise pour donner vie aux projets.
             </p>
 
@@ -144,63 +144,377 @@
               <li class="skill-item">
                 <div class="skill-card d-flex align-items-center gap-2">
                   <i class="fab fa-css3 fa-2x me-3 text-primary"></i>
-                  <span>CSS3</span>
+                  <span class="fw-bold m-0">CSS3</span>
                 </div>
               </li>
 
               <li class="skill-item">
                 <div class="skill-card d-flex align-items-center gap-2">
                   <i class="fab fa-js fa-2x me-3 text-primary"></i>
-                  <span>JavaScript</span>
+                  <span class="fw-bold m-0">JavaScript</span>
                 </div>
               </li>
 
               <li class="skill-item">
                 <div class="skill-card d-flex align-items-center gap-2">
                   <i class="fab fa-sass fa-2x me-3 text-primary"></i>
-                  <span>Sass</span>
+                  <span class="fw-bold m-0">Sass</span>
                 </div>
               </li>
               <li class="skill-item">
                 <div class="skill-card d-flex align-items-center gap-2">
                   <i class="fab fa-bootstrap fa-2x me-3 text-primary"></i>
-                  <span>Bootstrap</span>
+                  <span class="fw-bold m-0">Bootstrap</span>
                 </div>
               </li>
               <li class="skill-item">
                 <div class="skill-card d-flex align-items-center gap-2">
                   <i class="fab fa-figma fa-2x me-3 text-primary"></i>
-                  <span>Figma</span>
+                  <span class="fw-bold m-0">Figma</span>
                 </div>
               </li>
               <li class="skill-item">
                 <div class="skill-card d-flex align-items-center gap-2">
                   <i class="fab fa-php fa-2x me-3 text-primary"></i>
-                  <span>PHP</span>
+                  <span class="fw-bold m-0">PHP</span>
                 </div>
               </li>
               <li class="skill-item">
                 <div class="skill-card d-flex align-items-center gap-2">
                   <i class="fab fa-git fa-2x me-3 text-primary"></i>
-                  <span>GIT</span>
+                  <span class="fw-bold m-0">GIT</span>
                 </div>
               </li>
               <li class="skill-item">
                 <div class="skill-card d-flex align-items-center gap-2">
                   <i class="fab fa-github fa-2x me-3 text-primary"></i>
-                  <span>GitHUB</span>
+                  <span class="fw-bold m-0">GitHUB</span>
                 </div>
               </li>
             </ul>
           </div>
         </div>
       </section>
+      <section id="portfolio" class="py-5">
+        <div class="container">
+          <div
+            class="bg-dark section-flottante rounded-4 p-4 p-md-5 border border-secondary border-opacity-25"
+          >
+            <h2 class="fw-bold text-white mb-2">Mon portfolio</h2>
+            <p class="fw-light text-secondary mb-5">
+              Projets personnels et professionnels.
+            </p>
+            <!-- cards portfolio -->
+            <div class="row gy-4 gy-md-0 mt-4">
+              <!-- Card de Proyecto Base -->
+              <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+                <div class="card card-portfolio h-100 shadow-lg border-0">
+                  <!-- Contenedor de Imagen con Overlay -->
+                  <div
+                    class="position-relative overflow-hidden card-img-container"
+                  >
+                    <img
+                      src="img/pizzeria-il-maestro1.png"
+                      class="card-img-top"
+                      alt="Proyecto 1"
+                    />
+                  </div>
+
+                  <div
+                    class="card-body d-flex flex-column bg-card-dark text-white"
+                  >
+                    <h3 class="card-title fw-bold">Pizzeria Il Maestro</h3>
+                    <p class="card-text text-secondary small">
+                      Site vitrine. Design moderne & sur-mesure (UX/UI), 100%
+                      responsive, formulaire de contact intégré
+                    </p>
+
+                    <!-- Iconos de Tecnologías -->
+                    <div class="tech-icons mb-3 mt-auto">
+                      <i
+                        class="fab fa-html5 text-primary me-2"
+                        title="HTML5"
+                      ></i>
+                      <i class="fab fa-sass text-primary me-2" title="Sass"></i>
+                      <i
+                        class="fab fa-js text-primary me-2"
+                        title="JavaScript"
+                      ></i>
+                      <i
+                        class="fab fa-bootstrap text-primary"
+                        title="Bootstrap"
+                      ></i>
+                    </div>
+
+                    <button
+                      class="btn btn-outline-primary btn-sm w-100 fw-bold border-2"
+                      data-bs-toggle="offcanvas"
+                      data-bs-target="#infoProjet1"
+                    >
+                      DÉTAILS DU PROJET
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="formation" class="py-5">
+        <div class="container">
+          <div
+            class="bg-dark section-flottante rounded-4 p-4 p-md-5 border border-secondary border-opacity-25"
+          >
+            <!-- En-tête de la section -->
+            <h2 class="fw-bold text-white mb-2">Formation</h2>
+            <p class="fw-light text-secondary mb-5">
+              Fondations techniques, certification professionnelle et
+              apprentissage continu.
+            </p>
+            <div class="row g-4">
+              <!-- Bloc 1 : AFPA (La certification en cours) -->
+              <div class="col-md-6">
+                <div
+                  class="p-4 h-100 rounded-3"
+                  style="background-color: rgba(255, 255, 255, 0.03)"
+                >
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-3"
+                  >
+                    <h3 class="h5 fw-bold text-white mb-0">
+                      Développeur Web & Web Mobile
+                    </h3>
+                    <span
+                      class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-50"
+                      >En cours</span
+                    >
+                  </div>
+                  <p class="text-info fw-semibold small mb-2">
+                    AFPA, Bègles • Mars 2026 - Déc. 2026
+                  </p>
+                  <p class="text-secondary small mb-0">
+                    Formation intensive visant l'obtention du Titre
+                    Professionnel (RNCP). Développement Front-End et Back-End,
+                    conception de bases de données, et déploiement
+                    d'applications web sécurisées en suivant les bonnes
+                    pratiques de l'industrie.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Bloc 2 : Autodidacte (La passion et l'autonomie) -->
+              <div class="col-md-6">
+                <div
+                  class="p-4 h-100 rounded-3"
+                  style="background-color: rgba(255, 255, 255, 0.03)"
+                >
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-3"
+                  >
+                    <h3 class="h5 fw-bold text-white mb-0">
+                      Apprentissage Autodidacte
+                    </h3>
+                    <span
+                      class="badge bg-secondary bg-opacity-25 text-light border border-secondary border-opacity-50"
+                      >Continu</span
+                    >
+                  </div>
+                  <p class="text-info fw-semibold small mb-2">
+                    FreeCodeCamp & Écosystème Tech International
+                  </p>
+                  <p class="text-secondary small mb-0">
+                    Acquisition autonome des fondamentaux de la programmation.
+                    Veille technologique active via des ressources et mentors
+                    internationaux (communautés hispanophones et anglophones).
+                    Résolution de problèmes et curiosité technique.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION DE CONTACT -->
+
+      <!-- SECTION DE CONTACT -->
+      <section
+        id="contact"
+        style="background-color: #00162b"
+        class="py-5 border-top border-secondary border-opacity-25"
+      >
+        <div class="container py-md-5">
+          <div class="row align-items-center g-5">
+            <!-- Colonne de gauche : Animation -> Texte -->
+            <div class="col-lg-5 text-center text-lg-start">
+              <div
+                class="lottie-wrapper mx-auto mx-lg-0 mb-4"
+                style="max-width: 250px"
+              >
+                <lottie-player
+                  src="Animations/animation-contact.json"
+                  background="transparent"
+                  speed="1"
+                  style="width: 100%"
+                  loop
+                  autoplay
+                ></lottie-player>
+              </div>
+
+              <h2 class="fw-bold text-white mb-3">
+                Prêt à donner vie à votre projet ?
+              </h2>
+              <p class="text-secondary fw-light mb-5">
+                Que vous ayez une idée précise, un besoin technique, ou
+                simplement envie d'échanger sur le développement web, je suis à
+                votre écoute.
+              </p>
+            </div>
+
+            <!-- Colonne de droite : Le Formulaire -->
+            <div class="col-lg-7">
+              <form
+                action="#"
+                method="POST"
+                class="p-4 p-md-5 rounded-4 border border-secondary border-opacity-25"
+                style="background-color: rgba(255, 255, 255, 0.02)"
+              >
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <label
+                      for="name"
+                      class="form-label text-white small fw-semibold"
+                      >Nom complet</label
+                    >
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      class="form-control bg-white text-dark p-3 border-0 rounded-3 shadow-none"
+                      placeholder="Ex: Jean Dupont"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label
+                      for="email"
+                      class="form-label text-white small fw-semibold"
+                      >Adresse E-mail</label
+                    >
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      class="form-control bg-white text-dark p-3 border-0 rounded-3 shadow-none"
+                      placeholder="bonjour@exemple.com"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-12">
+                    <label
+                      for="message"
+                      class="form-label text-white small fw-semibold"
+                      >Votre message</label
+                    >
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="5"
+                      class="form-control bg-white text-dark p-3 border-0 rounded-3 shadow-none"
+                      placeholder="Parlez-moi de votre idée ou de votre besoin..."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="col-12 mt-4 text-end">
+                    <button
+                      type="submit"
+                      class="btn btn-primary px-5 py-3 rounded-pill fw-bold w-100 w-sm-auto d-inline-flex align-items-center justify-content-center gap-2"
+                    >
+                      Envoyer le message
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="currentColor"
+                        viewBox="0 0 16 16"
+                      >
+                        <path
+                          d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+    <footer>
+      <div class="container"></div>
+    </footer>
+
+    <!-- OFF CANVAS DE LAS CARDS QUE HICE EN MON PORTFOLIO -->
+
+    <div
+      class="offcanvas offcanvas-start text-bg-dark border-end border-secondary border-opacity-25 w-md-50"
+      tabindex="-1"
+      id="infoProjet1"
+    >
+      <div
+        class="offcanvas-header border-bottom border-secondary border-opacity-25"
+      >
+        <h5 class="offcanvas-title fw-bold text-uppercase" id="titelProjet1">
+          Site vitrine - Pizzeria Il Maestro
+        </h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <!-- Tengo que poner el carrusel equi**** -->
+        <div
+          id="carouselProjet1"
+          class="carousel slide rounded-3 overflow-hidden shadow-lg mb-4"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img
+                src="https://picsum.photos/800/500?random=10"
+                class="d-block w-100"
+                alt="..."
+              />
+            </div>
+          </div>
+        </div>
+        <h4 class="text-primary">Objectif</h4>
+        <p class="text-secondary">
+          J’ai développé un site vitrine entièrement fidèle à la maquette Figma
+          fournie. J’ai mis en place une interface UI/UX moderne, minimaliste et
+          orientée conversion, avec une expérience 100 % responsive qui s’adapte
+          parfaitement aux mobiles, tablettes et ordinateurs. J’ai utilisé la
+          méthodologie BEM pour une architecture CSS maintenable et évolutive,
+          tout en respectant les principes DRY. Une attention particulière a été
+          portée à l’accessibilité (contrastes WCAG, typographie lisible,
+          navigation intuitive) ainsi qu’à une palette de couleurs chaleureuse
+          qui reflète l’essence italienne de la marque.
+        </p>
+      </div>
+    </div>
+
+    <!-- OFF CANVAS DE LAS CARDS QUE HICE EN MON PORTFOLIO -->
     <script>
       window.addEventListener("scroll", function () {
-        const navbar = document.getElementById("mainNavbar");
+        const navbar = document.querySelector(".navbar");
         if (window.scrollY > 50) {
-          // Si el usuario baja más de 50px
           navbar.classList.add("navbar-scrolled");
         } else {
           navbar.classList.remove("navbar-scrolled");

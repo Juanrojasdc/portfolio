@@ -1,0 +1,5 @@
+# Fichier de configuration avec les clés privées — ne jamais versionner
+.env
+
+# Fichier de test — à supprimer avant mise en production
+test-mail.php
